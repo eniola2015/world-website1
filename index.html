@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A beginner-friendly demo shop with WhatsApp checkout.">
+  <title>Sunday Market — Everyday finds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">Thoughtful finds, delivered with care <span>✦</span> Free delivery on orders over ₦75,000</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Sunday Market home"><span class="brand-mark">s.</span><span>Sunday <b>Market</b></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#footer">Contact</a></nav>
+    <div class="header-actions"><button class="icon-button search-open" aria-label="Search products">⌕</button><button class="cart-button" id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> THE EVERYDAY EDIT</p><h1>Good things<br>for <em>every day.</em></h1><p class="hero-text">A thoughtful collection of little upgrades for your home, your work, and everywhere in between.</p><a class="dark-button" href="#shop">Explore the collection <span>↗</span></a><div class="hero-note"><span class="note-stars">★★★★★</span><span>Loved by 1,200+ happy customers</span></div></div>
+      <div class="hero-art"><div class="hero-image"><img src="assets/hero.svg" alt="A curated collection of everyday lifestyle essentials"></div><div class="floating-note"><span class="note-spark">✳</span><span>Made for your<br><b>little moments</b></span></div><div class="hero-index">01 <span> / 04</span></div></div>
+    </section>
+    <section class="trust-strip" aria-label="Shop benefits"><div><span>✳</span> Carefully selected</div><div><span>↗</span> Easy WhatsApp ordering</div><div><span>♡</span> Local delivery available</div><div><span>✦</span> Small business, big heart</div></section>
+    <section class="shop-section" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">A FEW GOOD THINGS</p><h2>Shop the collection</h2></div><button class="text-link search-open">Find something <span>⌕</span></button></div>
+      <div class="shop-toolbar"><div class="category-tabs" id="categoryTabs" aria-label="Filter products"></div><label class="sort-label">Sort by <select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
+      <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Search the collection…" aria-label="Search products"><button id="closeSearch" aria-label="Close search">×</button></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>No finds here yet. Try another search or category.</p>
+    </section>
+    <section class="story-section" id="story"><div class="story-visual"><div class="story-stamp">THE<br>GOOD<br>STUFF <span>✳</span></div><img src="assets/story.svg" alt="A cozy corner with a ceramic vase and home accessories"></div><div class="story-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Less searching.<br><em>More finding.</em></h2><p>Sunday Market is a small collection of useful, beautiful things chosen to make ordinary days feel a bit more special. We believe good design should be easy to enjoy and even easier to order.</p><p>See something you love? Add it to your bag and send your order straight to us on WhatsApp. We’ll confirm availability, delivery, and payment with you personally.</p><a class="text-link" href="#shop">Meet your next favourite thing <span>↗</span></a></div></section>
+    <section class="newsletter"><div><p class="eyebrow">A NOTE FROM US</p><h2>Good things, occasionally.</h2><p>New finds and small updates, shared now and then.</p></div><form id="newsletterForm"><label class="sr-only" for="emailInput">Email address</label><input id="emailInput" type="email" placeholder="Your email address" required><button type="submit">Keep me posted <span>↗</span></button></form><p id="newsletterMessage" class="newsletter-message" aria-live="polite"></p></section>
+  </main>
+  <footer id="footer"><div class="footer-top"><a class="brand" href="#home"><span class="brand-mark">s.</span><span>Sunday <b>Market</b></span></a><p>Little upgrades for everyday life.</p><a class="text-link" href="#shop">Back to the good stuff ↑</a></div><div class="footer-bottom"><span>© <span id="year"></span> Sunday Market. Demo shop for learning.</span><span>Made with care <b>✳</b></span></div></footer>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-heading"><div><p class="eyebrow">YOUR GOOD FINDS</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-drawer" id="closeCart" 
+aria-label="Close bag">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><span>♡</span><p>Your bag is taking a little break.</p><button class="text-link" id="continueShopping">Keep browsing ↗</button></div><div class="cart-footer" id="cartFooter"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">₦0</strong></div><p>Delivery is confirmed with you on WhatsApp.</p><button class="checkout-button" id="checkoutButton">Continue to WhatsApp <span>↗</span></button></div></aside>
+  <dialog id="checkoutDialog"><form id="checkoutForm" method="dialog"><div class="dialog-heading"><div><p class="eyebrow">ONE LAST THING</p><h2>Where should we reach you?</h2></div><button class="close-dialog" value="cancel" aria-label="Close">×</button></div><p class="dialog-intro">We’ll prepare your order and open WhatsApp so you can send it to our shop.</p><label>Your name<input id="customerName" name="name" autocomplete="name" placeholder="e.g. Ada Okafor" required></label><label>Delivery area or address<input id="customerAddress" name="address" autocomplete="street-address" placeholder="e.g. Ikeja, Lagos" required></label><label>Phone number (optional)<input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="Your contact number"></label><button class="checkout-button" type="submit">Create WhatsApp order <span>↗</span></button><p class="small-print">You’ll review and send the message in WhatsApp. No payment is taken on this demo site.</p></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
